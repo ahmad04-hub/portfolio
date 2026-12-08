@@ -1,0 +1,40 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const l = t.languages;
+---
+<section class="section section--tight" id="languages" aria-labelledby="languages-heading">
+  <div class="wrap">
+    <SectionHeading id="languages-heading" main={l.headingMain} accent={l.headingAccent} />
+    <ul class="langs" data-stagger>
+      {l.items.map((item) => (
+        <li class="lang glass lift">
+          <div class="lang-row">
+            <span class="lang-name">{item.name}</span>
+            <span class="lang-level label-display">{item.level}</span>
+          </div>
+          <svg class="lang-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <rect class="bar-track" x="0" y="0" width="100" height="6" />
+            <rect class="bar-fill" x="0" y="0" width={item.bar} height="6" data-bar />
+          </svg>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .section--tight { padding-block: clamp(40px, 6vw, 72px); }
+  .langs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .lang { padding: 22px; }
+  .lang-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+  .lang-name { font-weight: 800; font-size: 1.25rem; }
+  .lang-level { font-size: 0.9375rem; }
+  .lang-bar { width: 100%; height: 6px; border-radius: 3px; overflow: hidden; }
+  .bar-track { fill: rgba(255, 255, 255, 0.08); }
+  .bar-fill { fill: var(--blue); }
+  @media (max-width: 860px) { .langs { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } }
+</style>

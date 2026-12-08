@@ -1,0 +1,351 @@
+/* ================= Tokens (dark theme only) ================= */
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0b0f;
+  --bg-raise: #111118;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-2: rgba(255, 255, 255, 0.05);
+  --glass-3: rgba(255, 255, 255, 0.08);
+  --border: rgba(192, 192, 192, 0.16);
+  --border-2: rgba(192, 192, 192, 0.3);
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.65);
+  --blue: #a7c7e7;
+  --blue-rgb: 167, 199, 231;
+  --blue-dim: rgba(167, 199, 231, 0.14);
+  --mint: #98ff98;
+  --on-accent: #0b0b0f;
+
+  --glow-s: 0 0 14px rgba(var(--blue-rgb), 0.18);
+  --glow-m: 0 0 26px rgba(var(--blue-rgb), 0.3);
+  --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+
+  --font-body: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Chakra Petch', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --wrap: 1160px;
+  --gutter: clamp(16px, 5vw, 40px);
+  --radius: 20px;
+  --radius-s: 12px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t: 0.3s;
+}
+
+/* ================= Base ================= */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  /* No CSS smooth scrolling: it turns the browser's own jumps (anchor on load, reload,
+     language switch) into animations that ScrollTrigger refreshes interrupt halfway.
+     Clicked in-page links scroll smoothly via main.ts instead. */
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  /* Transparent on purpose: html paints the page colour, so the fixed starfield canvas
+     (z-index -1) shows through. An opaque body background would cover it. */
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+p, li { overflow-wrap: break-word; }
+p { text-wrap: pretty; }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: var(--blue); text-underline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--blue); color: var(--on-accent); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed; left: 12px; top: -100px; z-index: 200;
+  padding: 12px 18px; border-radius: 999px;
+  background: var(--blue); color: var(--on-accent);
+  font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+.icon { width: 1.25em; height: 1.25em; flex: none; }
+
+/* ================= Layout ================= */
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.section { position: relative; padding-block: clamp(72px, 10vw, 128px); }
+
+/* Two-part section heading */
+.sh {
+  text-align: center;
+  margin-bottom: clamp(36px, 5vw, 56px);
+  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.sh-main, .sh-accent { display: inline-block; }
+.sh-accent {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--blue);
+  text-shadow: 0 0 22px rgba(var(--blue-rgb), 0.35);
+}
+/* The dash sits inside the accent so a line break never leaves it dangling at a line end. */
+.sh-dash { color: var(--muted); font-family: var(--font-body); font-weight: 400; text-shadow: none; margin-inline: 0.2em; }
+
+.lead { color: var(--muted); font-size: 1.0625rem; max-width: 62ch; margin-inline: auto; text-align: center; }
+
+/* ================= Glass ================= */
+.glass {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+/* Real blur only on the nav and large cards */
+.glass--blur {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Cursor spotlight (desktop only, set by JS) */
+.spot { isolation: isolate; }
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--blue-rgb), 0.07), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--t) ease;
+  pointer-events: none;
+  z-index: -1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .spot:hover::before { opacity: 1; }
+}
+
+/* Lift + border glow (cards) */
+.lift {
+  transition: transform var(--t) var(--ease), border-color var(--t) ease, box-shadow var(--t) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover { transform: translateY(-4px); border-color: rgba(var(--blue-rgb), 0.45); box-shadow: var(--shadow), var(--glow-s); }
+}
+.lift:focus-within { border-color: rgba(var(--blue-rgb), 0.45); box-shadow: var(--shadow), var(--glow-s); }
+
+/* ================= Buttons ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--blue-rgb), 0.55);
+  background: rgba(var(--blue-rgb), 0.04);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--glow-s);
+  transition: transform var(--t) var(--ease), box-shadow var(--t) ease, background-color var(--t) ease, border-color var(--t) ease, color var(--t) ease;
+}
+.btn .icon { width: 18px; height: 18px; transition: transform var(--t) var(--ease); }
+.btn--solid { background: var(--blue); border-color: var(--blue); color: var(--on-accent); }
+.btn--block { width: 100%; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--glow-m); border-color: var(--blue); background: rgba(var(--blue-rgb), 0.1); }
+  .btn--solid:hover { background: #bcd5ee; }
+  .btn:hover .icon-nudge { transform: translateX(4px); }
+  .btn:hover .icon-nudge-y { transform: translateY(3px); }
+}
+.btn:focus-visible { transform: translateY(-2px); box-shadow: var(--glow-m); border-color: var(--blue); }
+.btn:focus-visible .icon-nudge { transform: translateX(4px); }
+.btn:focus-visible .icon-nudge-y { transform: translateY(3px); }
+@media (hover: none) {
+  .btn:active { transform: scale(0.97); }
+}
+
+/* ================= Pills, tags, tabs ================= */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--glass-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text);
+}
+.pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 8px rgba(var(--blue-rgb), 0.8); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
+.tags li {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--blue-dim);
+  border: 1px solid rgba(var(--blue-rgb), 0.22);
+  color: #dbe8f5;
+  transition: background-color var(--t) ease, border-color var(--t) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tags li:hover { background: rgba(var(--blue-rgb), 0.24); border-color: rgba(var(--blue-rgb), 0.45); }
+}
+
+/* Filter tabs with sliding indicator */
+.tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 36px;
+  padding: 6px;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+}
+.tabs[hidden] { display: none; }
+.tab {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: color var(--t) ease, background-color var(--t) ease;
+}
+.tab:hover { color: var(--text); background: var(--glass-2); }
+.tab[aria-pressed='true'] { color: var(--on-accent); font-weight: 600; background: transparent; }
+.tab-indicator {
+  position: absolute;
+  z-index: 0;
+  left: 0; top: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  box-shadow: var(--glow-s);
+  transition: transform 0.35s var(--ease), width 0.35s var(--ease), height 0.35s var(--ease);
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask: linear-gradient(90deg, #000 85%, transparent);
+    mask: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; }
+}
+/* Before JS positions the indicator, the active tab paints its own pill */
+.tabs:not(.has-indicator) .tab[aria-pressed='true'] { background: var(--blue); }
+
+/* Display-font micro labels (dates, form labels) */
+.label-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+}
+
+/* ================= Paused by the visitor (motion toggle) ================= */
+.motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; }
+
+/* ================= Reduced motion: everything off ================= */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ================= Custom cursor (JS adds it for fine pointers only) ================= */
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.cursor-on .cursor-dot, .cursor-on .cursor-ring { opacity: 1; }
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.cursor-ring { width: 0; height: 0; }
+.cursor-ring-inner {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--blue-rgb), 0.7);
+  background: rgba(var(--blue-rgb), 0);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+}
+.cursor-ring[data-mode='link'] .cursor-ring-inner { transform: scale(1.67); background: rgba(var(--blue-rgb), 0.16); }
+.cursor-dot[data-mode='link'] { opacity: 0; }
+.cursor-ring[data-mode='native'], .cursor-dot[data-mode='native'] { opacity: 0; }
+.cursor-ring.is-down .cursor-ring-inner { transform: scale(0.8); transition-duration: 0.12s; }
+.cursor-ring[data-mode='link'].is-down .cursor-ring-inner { transform: scale(1.4); }
+
+/* System cursor hidden everywhere while the custom cursor is active (fine pointers only);
+   text fields keep the normal text cursor. */
+.has-cursor, .has-cursor body, .has-cursor a, .has-cursor button, .has-cursor label,
+.has-cursor summary, .has-cursor [role='button'], .has-cursor * { cursor: none !important; }
+.has-cursor input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']),
+.has-cursor textarea,
+.has-cursor [contenteditable='true'] { cursor: text !important; }
+.has-cursor select { cursor: auto !important; }

@@ -1,0 +1,384 @@
+{
+  "meta": {
+    "title": "Ahmad Saeedy | Yazılım Mühendisi · BT ve Uygulama Güvenliği",
+    "description": "Ahmad Saeedy, İstanbul'da Yazılım Mühendisliği mezunu. Güvenli web uygulamaları ve bulut altyapısı geliştiriyorum: rol tabanlı erişime sahip React ve FastAPI uygulamaları ve AWS ağları. Taşınmaya ve uzaktan çalışmaya açığım.",
+    "ogImageAlt": "Ahmad Saeedy, Yazılım Mühendisi · BT ve Uygulama Güvenliği",
+    "notFoundTitle": "Sayfa bulunamadı | Ahmad Saeedy",
+    "notFoundDescription": "Bu sayfa mevcut değil."
+  },
+  "a11y": {
+    "skip": "İçeriğe geç",
+    "mainNav": "Ana menü",
+    "footerNav": "Alt bilgi",
+    "menuOpen": "Menüyü aç",
+    "menuClose": "Menüyü kapat",
+    "languageSwitch": "Dil seçin",
+    "newTab": "(yeni sekmede açılır)",
+    "home": "Ahmad Saeedy, ana sayfa",
+    "backToTop": "Başa dön",
+    "scrollProgress": "Okuma ilerlemesi",
+    "pauseMotion": "Animasyonları duraklat",
+    "playMotion": "Animasyonları oynat"
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "about": "Hakkımda",
+    "experience": "Deneyim",
+    "projects": "Projeler",
+    "skills": "Yetenekler",
+    "certifications": "Sertifikalar",
+    "contact": "İletişim"
+  },
+  "hero": {
+    "greeting": "Merhaba",
+    "introLine": "— yazılım mühendisiyim, odak alanım:",
+    "roles": [
+      "GÜVENLİ YAZILIM",
+      "UYGULAMA GÜVENLİĞİ",
+      "BULUT ALTYAPISI"
+    ],
+    "rolesLabel": "Güvenli yazılım, uygulama güvenliği ve bulut altyapısı",
+    "heading": "Ahmad Saeedy | Yazılım Mühendisliği Mezunu",
+    "ctaProjects": "Projeleri gör",
+    "ctaConnect": "İletişime geç",
+    "available": "İşe hazırım",
+    "photoAlt": "Ahmad Saeedy",
+    "bubbles": {
+      "security": "Güvenlik",
+      "cloud": "Bulut",
+      "software": "Yazılım",
+      "data": "Veri"
+    },
+    "tickerLabel": "Odak alanları",
+    "ticker": [
+      "Yazılım Mühendisi",
+      "Uygulama Güvenliği",
+      "Bulut ve AWS",
+      "React ve TypeScript",
+      "Python ve FastAPI",
+      "Güvenli SDLC"
+    ]
+  },
+  "about": {
+    "headingMain": "Hakkımda",
+    "headingAccent": "Kodun arkasında",
+    "p1": "Temmuz 2026'da Bahçeşehir Üniversitesi Yazılım Mühendisliği bölümünden mezun oldum. Odak alanım uygulama güvenliği ve güvenli yazılım geliştirme: kimlik doğrulama, yetkilendirme ve ağ sınırlarını sonradan değil, ilk tasarımdan itibaren doğru kurmak.",
+    "p2": "Bitirme projemde, bir kurumun kendi belgelerinden soruları yanıtlayan, rol tabanlı erişime sahip ve hiçbir verinin sunucularından çıkmadığı, kendi sunucularında barındırılan bir RAG platformunun React/TypeScript frontend'ini geliştirdim. Bundan önce bir Alman yazılım şirketinde uzaktan staj yaptım; Python backend servisleri, REST API'leri ve otomatik testler üzerinde çalıştım. CompTIA Security+ sınavına hazırlanıyorum ve Almanya'da siber güvenlik yüksek lisansı yapmayı planlıyorum.",
+    "educationHeading": "Eğitim",
+    "degree": "Yazılım Mühendisliği Lisans (B.Sc.), Bahçeşehir Üniversitesi, İstanbul",
+    "graduated": "Mezuniyet Temmuz 2026 · GNO 3,04/4,00",
+    "honours": "Onur Listesi: 2024–25 Güz ve Bahar; Yüksek Onur Listesi: 2025–26 Güz",
+    "courseworkLabel": "İlgili dersler",
+    "coursework": [
+      "Yazılım Güvenliği",
+      "Ağ Sistemleri Mühendisliği",
+      "Bulut Bilişim",
+      "Yazılım Doğrulama ve Geçerleme",
+      "Yazılım Proje Yönetimi",
+      "Veri Yapıları"
+    ],
+    "statsLabel": "Bir bakışta",
+    "stats": [
+      {
+        "value": 6,
+        "label": "Proje",
+        "note": ""
+      },
+      {
+        "value": 1,
+        "label": "Staj",
+        "note": "Almanya, uzaktan"
+      },
+      {
+        "value": 3,
+        "label": "Dil",
+        "note": ""
+      },
+      {
+        "value": 2,
+        "label": "AWS mimarisi",
+        "note": ""
+      }
+    ],
+    "github": "GitHub profilimi gör"
+  },
+  "experience": {
+    "headingMain": "Deneyim",
+    "headingAccent": "Yolculuğum",
+    "internship": {
+      "role": "Yazılım Mühendisliği Stajyeri",
+      "company": "Go DI GI Solutions",
+      "location": "Mönchengladbach, Almanya (uzaktan)",
+      "dates": "Şubat 2026 – Mart 2026",
+      "bullets": [
+        "Dahili bir web aracı için Python backend ve JavaScript frontend genelinde kayıt filtreleme özelliği geliştirdim.",
+        "Bir Python veri işleme betiğinde hata yönetimini güçlendirdim: hatalı girdileri ele aldım, anlaşılır hata mesajları ekledim ve sorunlu girdileri loglamaya başladım.",
+        "Yavaş çalışan bir Python veri işleme betiğinin profilini çıkardım ve verimsiz döngüleri ve veri yapılarını değiştirerek optimize ettim.",
+        "Bir Python modülünü REST API üzerinden JavaScript frontend'e entegre ettim (Postman ile test edildi) ve kod incelemeleri yapılan Agile bir ekipte pytest birim testleri yazdım."
+      ]
+    },
+    "workshop": {
+      "role": "Herkese açık çevrimiçi atölye",
+      "label": "IDMS mimarisi",
+      "dates": "Haziran 2026",
+      "text": "IDMS mimarisi üzerine herkese açık bir çevrimiçi atölyede ortak sunum yaptım ve frontend katmanını anlattım."
+    }
+  },
+  "architecture": {
+    "headingMain": "Öne çıkan mimari",
+    "headingAccent": "Kurulduğu haliyle",
+    "title": "AWS üzerinde Yüksek Erişilebilir WordPress",
+    "lead": "Projelerimden biri, kurulduğu haliyle çizildi.",
+    "repo": "Depoyu gör",
+    "figureLabel": "AWS üzerinde yüksek erişilebilir bir WordPress kurulumunun mimari diyagramı",
+    "internet": "İnternet",
+    "internetNote": "Kullanıcılardan HTTP · SSH yalnızca benim IP adresimden",
+    "vpc": "Özel VPC",
+    "alb": "Application Load Balancer",
+    "albNote": "İki bölgede sağlık kontrolleri · tek genel giriş noktası",
+    "azA": "Availability Zone A",
+    "azB": "Availability Zone B",
+    "publicSubnet": "Genel alt ağ",
+    "privateSubnet": "Özel alt ağ",
+    "nat": "NAT gateway",
+    "bastion": "Bastion host",
+    "bastionNote": "IP kısıtlı",
+    "web1": "Web sunucusu 1",
+    "web2": "Web sunucusu 2",
+    "webNote": "EC2 · Nginx + PHP-FPM",
+    "db": "Aurora MySQL (RDS)",
+    "dbNote": "Özel, yalnızca web katmanının security group'undan erişilebilir",
+    "legendPublic": "Genel alt ağlar",
+    "legendPrivate": "Özel alt ağlar",
+    "legendEntry": "Tek genel giriş noktası"
+  },
+  "projects": {
+    "headingMain": "Projeler",
+    "headingAccent": "Neler geliştirdim",
+    "filterLabel": "Projeleri kategoriye göre filtrele",
+    "filters": {
+      "all": "Tümü",
+      "security": "Güvenlik",
+      "cloud": "Bulut",
+      "web": "Web",
+      "data": "Veri ve Yapay Zekâ"
+    },
+    "code": "GitHub",
+    "live": "Canlı gör",
+    "techLabel": "Teknolojiler",
+    "empty": "Bu kategoride proje yok.",
+    "privateTitle": "ÖZEL DEPO",
+    "privateText": "Ekip bitirme projesi · kod herkese açık değil",
+    "privateUrl": "özel depo",
+    "items": {
+      "idms": {
+        "title": "IDMS: Intelligent Document Management & Retrieval System",
+        "year": "2026",
+        "context": "Bitirme projesi · 6 kişilik ekip · Frontend'i ben geliştirdim",
+        "desc": "Bir kurumun belgelerinden soruları kaynak sayfa referanslarıyla yanıtlayan ve tüm verileri kendi sunucularında tutan, kendi sunucularında barındırılan bir RAG platformu.",
+        "bullets": [
+          "React/TypeScript frontend'ini geliştirdim: belge yönetimi, anlamsal arama ve akışlı (streaming) soru-cevap",
+          "Sistemin kimlik doğrulama mimarisi üzerine korumalı rotalar ve role ve yetkiye duyarlı arayüzler"
+        ],
+        "previewAlt": "Özel depo: ekip bitirme projesi, kod herkese açık değil"
+      },
+      "wordpress": {
+        "title": "AWS üzerinde Yüksek Erişilebilir WordPress",
+        "year": "2026",
+        "context": "Bireysel proje",
+        "desc": "Bir yük dengeleyicinin arkasında, iki Availability Zone'daki iki özel web sunucusunda çalışan ve Aurora MySQL kullanan WordPress.",
+        "bullets": [
+          "Genel ve özel alt ağlara ve her bölgede bir NAT gateway'e sahip özel VPC",
+          "Katmanlı security group'lar ve IP kısıtlı bir bastion host"
+        ],
+        "previewAlt": "Basitleştirilmiş diyagram: yük dengeleyici, iki özel web sunucusu, Aurora MySQL"
+      },
+      "staticsite": {
+        "title": "CI/CD ile AWS Statik Web Sitesi",
+        "year": "2025",
+        "context": "Bireysel proje",
+        "desc": "S3'e otomatik olarak dağıtılan ve yalnızca bir yük dengeleyici üzerinden erişilebilen özel bir EC2 örneğinden sunulan statik bir site.",
+        "bullets": [
+          "Şifrelenmiş secret'lar kullanan GitHub Actions pipeline'ı",
+          "Örneğin hiçbir zaman doğrudan erişime açık olmaması için zincirlenmiş security group'lar"
+        ],
+        "previewAlt": "Basitleştirilmiş diyagram: GitHub Actions'tan S3'e, yük dengeleyiciden özel EC2'ye"
+      },
+      "perfume": {
+        "title": "Perfume Palace",
+        "year": "Web projesi",
+        "context": "Tek başıma geliştirdim",
+        "desc": "Ürün kataloğu, boyuta göre fiyatlandırma ve alışveriş sepeti içeren 16 sayfalık bir parfüm e-ticaret arayüzü.",
+        "bullets": [
+          "Karuseller ve ürün ızgaraları içeren duyarlı Bootstrap 5 düzeni",
+          "Her push'ta GitHub Actions ile GitHub Pages'e dağıtılıyor"
+        ],
+        "previewAlt": "Perfume Palace ana sayfasının ekran görüntüsü"
+      },
+      "carrental": {
+        "title": "Araç Kiralama Yönetim Sistemi",
+        "year": "Ders projesi",
+        "context": "3 kişilik ekip",
+        "desc": "Bir araç kiralama işletmesini yönetmek için MVC masaüstü uygulaması.",
+        "bullets": [
+          "Yönetici kimlik doğrulaması, araç ve müşteri yönetimi, rezervasyon ve ödeme takibi",
+          "CSV dışa aktarma ve gösterge paneli analizleri"
+        ],
+        "previewAlt": "Grafik: JavaFX ve MySQL ile model, görünüm ve denetleyici katmanları"
+      },
+      "breastcancer": {
+        "title": "Meme Kanseri Teşhis Tahmini",
+        "year": "Ders projesi",
+        "context": "2 kişilik ekip",
+        "desc": "Wisconsin teşhis veri setinden tümörlerin kötü huylu mu iyi huylu mu olduğunu tahmin eden sınıflandırıcılar.",
+        "bullets": [
+          "Lojistik Regresyon ve KNN, ikisi de %96,49 doğruluk",
+          "Lojistik Regresyon F1 skoru: %94,92"
+        ],
+        "previewAlt": "Grafik: Lojistik Regresyon ve KNN doğruluğu, ikisi de %96,49"
+      }
+    }
+  },
+  "skills": {
+    "headingMain": "Yetenekler",
+    "headingAccent": "Araç kutum",
+    "filterLabel": "Yetenekleri kategoriye göre filtrele",
+    "tabs": {
+      "all": "Tümü",
+      "security": "Güvenlik",
+      "programming": "Programlama",
+      "web": "Web ve Backend",
+      "cloud": "Bulut ve DevOps",
+      "testing": "Test",
+      "ai": "Yapay Zekâ ve Veri"
+    },
+    "items": {
+      "appsec": "Uygulama Güvenliği",
+      "sdlc": "Güvenli SDLC",
+      "authn": "Kimlik Doğrulama ve Yetkilendirme",
+      "rbac": "RBAC",
+      "netseg": "Ağ Segmentasyonu",
+      "secrets": "Secret Yönetimi",
+      "wireshark": "Wireshark",
+      "python": "Python",
+      "typescript": "TypeScript",
+      "javascript": "JavaScript",
+      "java": "Java",
+      "sql": "SQL",
+      "r": "R",
+      "react": "React",
+      "fastapi": "FastAPI",
+      "rest": "REST API'leri",
+      "sqlalchemy": "SQLAlchemy",
+      "tanstack": "TanStack Query",
+      "tailwind": "Tailwind CSS",
+      "javafx": "JavaFX",
+      "postgres": "PostgreSQL",
+      "mysql": "MySQL",
+      "aws": "AWS",
+      "nginx": "Nginx",
+      "docker": "Docker",
+      "git": "Git",
+      "gha": "GitHub Actions",
+      "cicd": "CI/CD",
+      "pytest": "pytest",
+      "postman": "Postman",
+      "unittest": "Birim ve API Testleri",
+      "vv": "Doğrulama ve Geçerleme",
+      "agile": "Agile/Scrum",
+      "review": "Kod İnceleme",
+      "oop": "OOP",
+      "mvc": "MVC",
+      "rag": "Retrieval-Augmented Generation (RAG)",
+      "embeddings": "Embedding'ler",
+      "semantic": "Anlamsal Arama",
+      "ocr": "OCR",
+      "ml": "Makine Öğrenmesi"
+    },
+    "notes": {
+      "aws": "VPC, EC2, ALB, NAT Gateway, S3, RDS/Aurora"
+    }
+  },
+  "certifications": {
+    "headingMain": "Sertifikalar",
+    "headingAccent": "Öğrenme kilometre taşları",
+    "items": [
+      {
+        "title": "Requirements Gathering for Secure Software Development",
+        "issuer": "University of Colorado",
+        "year": "2024",
+        "status": ""
+      },
+      {
+        "title": "Requirements Specifications: Goals and Conflict Analysis",
+        "issuer": "University of Colorado",
+        "year": "2024",
+        "status": ""
+      },
+      {
+        "title": "CompTIA Security+",
+        "issuer": "CompTIA",
+        "year": "",
+        "note": "Tüm müfredatı çalışıyorum",
+        "status": "Hazırlanıyor, henüz sertifikalı değil"
+      }
+    ]
+  },
+  "languages": {
+    "headingMain": "Diller",
+    "headingAccent": "Nasıl iletişim kuruyorum",
+    "items": [
+      {
+        "name": "Arapça",
+        "level": "Ana dil",
+        "bar": 100
+      },
+      {
+        "name": "İngilizce",
+        "level": "Akıcı – IELTS 7.5",
+        "bar": 85
+      },
+      {
+        "name": "Almanca",
+        "level": "A2, B1 için çalışıyorum",
+        "bar": 25
+      }
+    ]
+  },
+  "contact": {
+    "headingMain": "İletişim",
+    "headingAccent": "Konuşalım",
+    "availability": "Junior yazılım, uygulama güvenliği ve bulut pozisyonları arıyorum. İstanbul, Türkiye'de yaşıyorum; Almanya, BAE ve Suudi Arabistan'a taşınmaya ve uzaktan çalışmaya açığım.",
+    "formHeading": "Bağlantı kurmaya hazır mısınız?",
+    "email": "E-posta",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "name": "Ad",
+    "emailField": "E-posta",
+    "subject": "Konu",
+    "subjectOptions": {
+      "job": "İş fırsatı",
+      "freelance": "Serbest çalışma",
+      "other": "Diğer"
+    },
+    "message": "Mesaj",
+    "send": "Mesaj gönder",
+    "sending": "Gönderiliyor…",
+    "honeypot": "Bu alanı boş bırakın",
+    "errorName": "Lütfen adınızı girin.",
+    "errorEmail": "Lütfen geçerli bir e-posta adresi girin, örneğin ad@example.com.",
+    "errorMessage": "Lütfen en az 10 karakterlik bir mesaj girin.",
+    "errorSummary": "Lütfen işaretli alanları kontrol edin.",
+    "success": "Teşekkürler, mesajınız gönderildi. E-posta ile yanıt vereceğim.",
+    "failure": "Mesaj gönderilemedi. Tekrar deneyin veya bana doğrudan e-posta gönderin."
+  },
+  "footer": {
+    "tagline": "Yazılım Mühendisi · BT ve Uygulama Güvenliği",
+    "copyright": "© 2026 Ahmad Saeedy · İstanbul, Türkiye"
+  },
+  "notFound": {
+    "heading": "Bu sayfa mevcut değil",
+    "text": "Bağlantı bozuk olabilir veya sayfa taşınmış olabilir.",
+    "back": "Ana sayfaya dön"
+  }
+}

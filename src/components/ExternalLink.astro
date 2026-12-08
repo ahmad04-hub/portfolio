@@ -1,0 +1,9 @@
+---
+// External links always open safely in a new tab.
+import type { HTMLAttributes } from 'astro/types';
+import { useTranslations, type Lang } from '../i18n/utils';
+interface Props extends HTMLAttributes<'a'> { href: string; locale: Lang; }
+const { href, locale, class: cls, ...rest } = Astro.props;
+const t = useTranslations(locale);
+---
+<a href={href} class={cls} target="_blank" rel="noopener noreferrer" {...rest}><slot /><span class="visually-hidden"> {t.a11y.newTab}</span></a>

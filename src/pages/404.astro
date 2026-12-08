@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { useTranslations } from '../i18n/utils';
+const lang = 'en';
+const t = useTranslations(lang);
+---
+<Base lang={lang} title={t.meta.notFoundTitle} description={t.meta.notFoundDescription} noindex>
+  <Nav lang={lang} />
+  <main id="main" tabindex="-1" class="nf">
+    <div class="wrap nf-inner">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1>{t.notFound.heading}</h1>
+      <p class="nf-text">{t.notFound.text}</p>
+      <a class="btn" href="/">{t.notFound.back}</a>
+    </div>
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<script>
+  import '../scripts/main';
+</script>
+
+<style>
+  .nf { min-height: 80vh; text-align: center; display: grid; align-items: center; padding-block: 80px; }
+  .nf-code {
+        font-weight: 800;
+    font-size: clamp(5rem, 3rem + 10vw, 9rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--blue);
+    font-family: var(--font-display);
+  }
+  h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); font-weight: 800; margin-top: 12px; }
+  .nf-text { margin: 12px 0 28px; color: var(--text-muted); font-size: 1.0625rem; }
+</style>

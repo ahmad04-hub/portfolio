@@ -1,0 +1,110 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import ProjectMockup from './ProjectMockup.astro';
+import ExternalLink from './ExternalLink.astro';
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+import { projects, type Category } from '../data/projects';
+import { lucide } from '../lib/icons';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = t.projects;
+const filters: (Category | 'all')[] = ['all', 'security', 'cloud', 'web', 'data'];
+---
+<section class="section" id="projects" aria-labelledby="projects-heading">
+  <div class="wrap">
+    <SectionHeading id="projects-heading" main={p.headingMain} accent={p.headingAccent} />
+
+    <div class="tabs" role="group" aria-label={p.filterLabel} data-filter-group="projects" hidden>
+      {filters.map((f, i) => (
+        <button class="tab" type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="project-grid">{p.filters[f]}</button>
+      ))}
+    </div>
+
+    <ol class="grid" id="project-grid" data-filter-target="projects" data-stagger>
+      {projects.map((proj, i) => {
+        const item = p.items[proj.id];
+        return (
+          <li class="project glass lift spot" data-card data-cats={proj.categories.join(' ')}>
+            <div class="top">
+              <span class="pill"><span class="pill-dot" aria-hidden="true"></span>{proj.categories.map((c) => p.filters[c]).join(' · ')}</span>
+              <span class="pill pill--year label-display">{item.year}</span>
+            </div>
+
+            <ProjectMockup project={proj} alt={item.previewAlt} privateTitle={p.privateTitle} privateText={p.privateText} privateUrl={p.privateUrl} />
+
+            <div class="body">
+              <h3 data-c="h"><span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{item.title}</h3>
+              <p class="context" data-c="p">{item.context}</p>
+              <p class="desc" data-c="p">{item.desc}</p>
+              <ul class="points" data-c="p">{item.bullets.map((b) => <li>{b}</li>)}</ul>
+              <h4 class="visually-hidden">{p.techLabel}</h4>
+              <ul class="tags" data-c="p">{proj.tech.map((tech) => <li>{tech}</li>)}</ul>
+            </div>
+
+            {(proj.github || proj.live) && (
+              <div data-c="b" class:list={['actions', { 'actions--two': proj.github && proj.live }]}>
+                {proj.live && (
+                  <ExternalLink class="btn btn--solid" href={proj.live} locale={lang}><Fragment set:html={lucide('ExternalLink')} />{p.live}</ExternalLink>
+                )}
+                {proj.github && (
+                  <ExternalLink class="btn" href={proj.github} locale={lang}><Icon name="github" />{p.code}</ExternalLink>
+                )}
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+    <p class="empty" data-filter-empty hidden>{p.empty}</p>
+  </div>
+</section>
+
+<style>
+  .grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .project {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px;
+  }
+  .project[hidden] { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .project:hover { transform: translateY(-6px); }
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill--year { color: var(--blue); font-size: 0.8125rem; }
+  .body { display: flex; flex-direction: column; gap: 12px; padding-inline: 4px; flex: 1; }
+  .body h3 {
+    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+    font-weight: 800;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.18);
+  }
+  .num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--blue);
+    margin-right: 10px;
+    font-size: 0.85em;
+  }
+  .context { font-size: 0.875rem; font-weight: 600; color: var(--blue); margin-top: -4px; }
+  .desc { font-size: 0.9375rem; color: var(--muted); }
+  .points { padding-left: 18px; display: grid; gap: 6px; font-size: 0.9375rem; color: rgba(255, 255, 255, 0.85); }
+  .points li::marker { color: var(--blue); }
+  .tags { margin-top: auto; padding-top: 4px; }
+  .actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .actions--two { grid-template-columns: 1fr 1fr; }
+  .actions .btn { width: 100%; }
+  .empty { text-align: center; color: var(--muted); }
+  @media (hover: none) { .project:active { transform: scale(0.99); } }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 400px) { .actions--two { grid-template-columns: 1fr; } }
+</style>

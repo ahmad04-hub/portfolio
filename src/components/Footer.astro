@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import ExternalLink from './ExternalLink.astro';
+import { useTranslations, homePath, type Lang } from '../i18n/utils';
+import { person, sections } from '../data/site';
+import { lucide } from '../lib/icons';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const home = homePath(lang);
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <p class="f-name">Ahmad <span>Saeedy</span></p>
+        <p class="f-tag">{t.footer.tagline}</p>
+      </div>
+      <nav aria-label={t.a11y.footerNav}>
+        <ul class="f-links">{sections.map((id) => <li><a href={`${home}#${id}`}>{t.nav[id]}</a></li>)}</ul>
+      </nav>
+      <ul class="f-social">
+        <li><ExternalLink class="f-icon" href={person.linkedin} locale={lang}><Icon name="linkedin" /><span class="visually-hidden">LinkedIn</span></ExternalLink></li>
+        <li><ExternalLink class="f-icon" href={person.github} locale={lang}><Icon name="github" /><span class="visually-hidden">GitHub</span></ExternalLink></li>
+        <li><a class="f-icon" href={`mailto:${person.email}`}><Icon name="mail" /><span class="visually-hidden">{t.contact.email}</span></a></li>
+      </ul>
+    </div>
+    <div class="f-bottom">
+      <p class="f-copy">{t.footer.copyright}</p>
+      <a class="f-icon f-top" href="#main"><Fragment set:html={lucide('ArrowUp')} /><span class="visually-hidden">{t.a11y.backToTop}</span></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { position: relative; padding-block: 56px 28px; border-top: 1px solid var(--border); background: linear-gradient(transparent, rgba(var(--blue-rgb), 0.03)); }
+  .f-grid { display: grid; grid-template-columns: minmax(220px, 1fr) auto auto; gap: 28px 48px; align-items: start; }
+  .f-name { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; }
+  .f-name span { font-family: var(--font-display); font-weight: 600; color: var(--blue); letter-spacing: 0; }
+  .f-tag { color: var(--muted); font-size: 0.9375rem; margin-top: 4px; }
+  .f-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 2px; }
+  .f-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: color var(--t) ease;
+  }
+  .f-links a:hover, .f-links a:focus-visible { color: var(--text); }
+  .f-social { list-style: none; padding: 0; display: flex; gap: 10px; }
+  .f-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-2);
+    background: var(--glass);
+    color: var(--text);
+    transition: background-color var(--t) ease, color var(--t) ease, transform var(--t) var(--ease), border-color var(--t) ease, box-shadow var(--t) ease;
+  }
+  .f-icon :global(svg) { width: 18px; height: 18px; }
+  .f-icon:hover, .f-icon:focus-visible { background: var(--blue); border-color: var(--blue); color: var(--on-accent); transform: scale(1.08); box-shadow: var(--glow-s); }
+  .f-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .f-copy { color: var(--muted); font-size: 0.875rem; }
+  @media (max-width: 1100px) { .f-grid { grid-template-columns: 1fr auto; } .f-grid nav { grid-column: 1 / -1; grid-row: 2; } }
+  @media (max-width: 600px) { .f-grid { grid-template-columns: 1fr; } .f-grid nav { grid-row: auto; } .f-links a { padding: 0 8px 0 0; margin-right: 8px; } }
+</style>

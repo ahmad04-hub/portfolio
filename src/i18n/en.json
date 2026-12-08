@@ -1,0 +1,384 @@
+{
+  "meta": {
+    "title": "Ahmad Saeedy | Software Engineer · IT & Application Security",
+    "description": "Ahmad Saeedy, Software Engineering graduate in Istanbul. I build secure web applications and cloud infrastructure: React and FastAPI apps with role-based access, and AWS networks. Open to relocation and remote roles.",
+    "ogImageAlt": "Ahmad Saeedy, Software Engineer · IT & Application Security",
+    "notFoundTitle": "Page not found | Ahmad Saeedy",
+    "notFoundDescription": "This page does not exist."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "mainNav": "Main",
+    "footerNav": "Footer",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "languageSwitch": "Choose language",
+    "newTab": "(opens in a new tab)",
+    "home": "Ahmad Saeedy, home",
+    "backToTop": "Back to top",
+    "scrollProgress": "Reading progress",
+    "pauseMotion": "Pause animations",
+    "playMotion": "Play animations"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "certifications": "Certifications",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hi",
+    "introLine": "— I'm a software engineer focused on",
+    "roles": [
+      "SECURE SOFTWARE",
+      "APPLICATION SECURITY",
+      "CLOUD INFRASTRUCTURE"
+    ],
+    "rolesLabel": "Secure software, application security and cloud infrastructure",
+    "heading": "Ahmad Saeedy | Software Engineering Graduate",
+    "ctaProjects": "View projects",
+    "ctaConnect": "Let's connect",
+    "available": "Available for work",
+    "photoAlt": "Ahmad Saeedy",
+    "bubbles": {
+      "security": "Security",
+      "cloud": "Cloud",
+      "software": "Software",
+      "data": "Data"
+    },
+    "tickerLabel": "Focus areas",
+    "ticker": [
+      "Software Engineer",
+      "Application Security",
+      "Cloud & AWS",
+      "React & TypeScript",
+      "Python & FastAPI",
+      "Secure SDLC"
+    ]
+  },
+  "about": {
+    "headingMain": "About me",
+    "headingAccent": "Behind the code",
+    "p1": "I graduated in Software Engineering from Bahçeşehir University in July 2026. My focus is application security and secure software development: getting authentication, authorization and network boundaries right from the first design, not as an afterthought.",
+    "p2": "For my capstone I built the React/TypeScript frontend of a self-hosted RAG platform that answers questions from an organization's own documents, with role-based access and no data leaving its servers. Before that, I interned remotely with a German software company, working on Python backend services, REST APIs and automated tests. I'm studying for CompTIA Security+ and plan to do a cybersecurity master's in Germany.",
+    "educationHeading": "Education",
+    "degree": "B.Sc. Software Engineering, Bahçeşehir University, Istanbul",
+    "graduated": "Graduated July 2026 · GPA 3.04/4.00",
+    "honours": "Honour Roll Fall and Spring 2024–25; High Honour Roll Fall 2025–26",
+    "courseworkLabel": "Relevant coursework",
+    "coursework": [
+      "Software Security",
+      "Network Systems Engineering",
+      "Cloud Computing",
+      "Software Verification & Validation",
+      "Software Project Management",
+      "Data Structures"
+    ],
+    "statsLabel": "At a glance",
+    "stats": [
+      {
+        "value": 6,
+        "label": "Projects",
+        "note": ""
+      },
+      {
+        "value": 1,
+        "label": "Internship",
+        "note": "Germany, remote"
+      },
+      {
+        "value": 3,
+        "label": "Languages",
+        "note": ""
+      },
+      {
+        "value": 2,
+        "label": "AWS architectures",
+        "note": ""
+      }
+    ],
+    "github": "View my GitHub"
+  },
+  "experience": {
+    "headingMain": "Experience",
+    "headingAccent": "My journey",
+    "internship": {
+      "role": "Software Engineering Intern",
+      "company": "Go DI GI Solutions",
+      "location": "Mönchengladbach, Germany (Remote)",
+      "dates": "Feb 2026 – Mar 2026",
+      "bullets": [
+        "Built a record-filtering feature for an internal web tool across the Python backend and JavaScript frontend.",
+        "Hardened error handling in a Python data-processing script: handled malformed input, added clear error messages and logged problematic input.",
+        "Profiled a slow Python data-processing script and optimized it by replacing inefficient loops and data structures.",
+        "Integrated a Python module with a JavaScript frontend via REST API (tested with Postman) and wrote pytest unit tests in an Agile team with code reviews."
+      ]
+    },
+    "workshop": {
+      "role": "Public online workshop",
+      "label": "IDMS architecture",
+      "dates": "June 2026",
+      "text": "Co-presented a public online workshop on the IDMS architecture, covering the frontend layer."
+    }
+  },
+  "architecture": {
+    "headingMain": "Featured architecture",
+    "headingAccent": "Drawn as deployed",
+    "title": "Highly Available WordPress on AWS",
+    "lead": "One of my projects, drawn as deployed.",
+    "repo": "View repository",
+    "figureLabel": "Architecture diagram of a highly available WordPress deployment on AWS",
+    "internet": "Internet",
+    "internetNote": "HTTP from users · SSH only from my IP",
+    "vpc": "Custom VPC",
+    "alb": "Application Load Balancer",
+    "albNote": "Health checks across both zones · the only public entry point",
+    "azA": "Availability Zone A",
+    "azB": "Availability Zone B",
+    "publicSubnet": "Public subnet",
+    "privateSubnet": "Private subnet",
+    "nat": "NAT gateway",
+    "bastion": "Bastion host",
+    "bastionNote": "IP-restricted",
+    "web1": "Web server 1",
+    "web2": "Web server 2",
+    "webNote": "EC2 · Nginx + PHP-FPM",
+    "db": "Aurora MySQL (RDS)",
+    "dbNote": "Private, reachable only from the web tier's security group",
+    "legendPublic": "Public subnets",
+    "legendPrivate": "Private subnets",
+    "legendEntry": "Only public entry point"
+  },
+  "projects": {
+    "headingMain": "Projects",
+    "headingAccent": "What I've built",
+    "filterLabel": "Filter projects by category",
+    "filters": {
+      "all": "All",
+      "security": "Security",
+      "cloud": "Cloud",
+      "web": "Web",
+      "data": "Data & AI"
+    },
+    "code": "GitHub",
+    "live": "View live",
+    "techLabel": "Tech",
+    "empty": "No projects in this category.",
+    "privateTitle": "PRIVATE REPOSITORY",
+    "privateText": "Team capstone · code not public",
+    "privateUrl": "private repository",
+    "items": {
+      "idms": {
+        "title": "IDMS: Intelligent Document Management & Retrieval System",
+        "year": "2026",
+        "context": "Capstone · Team of 6 · I built the frontend",
+        "desc": "A self-hosted RAG platform that answers questions from an organization's documents with source-page citations, keeping all data on its own servers.",
+        "bullets": [
+          "Built the React/TypeScript frontend: document management, semantic search and streaming Q&A",
+          "Protected routes and role- and permission-aware interfaces on top of the system's auth architecture"
+        ],
+        "previewAlt": "Private repository: team capstone, code not public"
+      },
+      "wordpress": {
+        "title": "Highly Available WordPress on AWS",
+        "year": "2026",
+        "context": "Individual project",
+        "desc": "WordPress on two private web servers in two Availability Zones behind a load balancer, backed by Aurora MySQL.",
+        "bullets": [
+          "Custom VPC with public and private subnets and a NAT gateway per zone",
+          "Tiered security groups and an IP-restricted bastion host"
+        ],
+        "previewAlt": "Simplified diagram: load balancer, two private web servers, Aurora MySQL"
+      },
+      "staticsite": {
+        "title": "AWS Static Website with CI/CD",
+        "year": "2025",
+        "context": "Individual project",
+        "desc": "A static site deployed automatically to S3 and served from a private EC2 instance reachable only through a load balancer.",
+        "bullets": [
+          "GitHub Actions pipeline using encrypted secrets",
+          "Security-group chaining so the instance is never directly exposed"
+        ],
+        "previewAlt": "Simplified diagram: GitHub Actions to S3, load balancer to private EC2"
+      },
+      "perfume": {
+        "title": "Perfume Palace",
+        "year": "Web project",
+        "context": "Built alone",
+        "desc": "A 16-page perfume e-commerce front end with a product catalog, size-based pricing and a shopping cart.",
+        "bullets": [
+          "Responsive Bootstrap 5 layout with carousels and product grids",
+          "Deployed to GitHub Pages on every push with GitHub Actions"
+        ],
+        "previewAlt": "Screenshot of the Perfume Palace home page"
+      },
+      "carrental": {
+        "title": "Car Rental Management System",
+        "year": "Course project",
+        "context": "Team of 3",
+        "desc": "An MVC desktop app for running a car rental business.",
+        "bullets": [
+          "Admin authentication, vehicle and customer management, booking and payment tracking",
+          "CSV export and dashboard analytics"
+        ],
+        "previewAlt": "Graphic: model, view and controller layers with JavaFX and MySQL"
+      },
+      "breastcancer": {
+        "title": "Breast Cancer Diagnosis Prediction",
+        "year": "Course project",
+        "context": "Team of 2",
+        "desc": "Classifiers that predict malignant or benign tumours from the Wisconsin diagnostic dataset.",
+        "bullets": [
+          "Logistic Regression and KNN, both 96.49% accuracy",
+          "Logistic Regression F1 score of 94.92%"
+        ],
+        "previewAlt": "Graphic: accuracy of Logistic Regression and KNN, both 96.49%"
+      }
+    }
+  },
+  "skills": {
+    "headingMain": "Skills",
+    "headingAccent": "My toolkit",
+    "filterLabel": "Filter skills by category",
+    "tabs": {
+      "all": "All",
+      "security": "Security",
+      "programming": "Programming",
+      "web": "Web & Backend",
+      "cloud": "Cloud & DevOps",
+      "testing": "Testing",
+      "ai": "AI & Data"
+    },
+    "items": {
+      "appsec": "Application Security",
+      "sdlc": "Secure SDLC",
+      "authn": "Authentication & Authorization",
+      "rbac": "RBAC",
+      "netseg": "Network Segmentation",
+      "secrets": "Secrets Management",
+      "wireshark": "Wireshark",
+      "python": "Python",
+      "typescript": "TypeScript",
+      "javascript": "JavaScript",
+      "java": "Java",
+      "sql": "SQL",
+      "r": "R",
+      "react": "React",
+      "fastapi": "FastAPI",
+      "rest": "REST APIs",
+      "sqlalchemy": "SQLAlchemy",
+      "tanstack": "TanStack Query",
+      "tailwind": "Tailwind CSS",
+      "javafx": "JavaFX",
+      "postgres": "PostgreSQL",
+      "mysql": "MySQL",
+      "aws": "AWS",
+      "nginx": "Nginx",
+      "docker": "Docker",
+      "git": "Git",
+      "gha": "GitHub Actions",
+      "cicd": "CI/CD",
+      "pytest": "pytest",
+      "postman": "Postman",
+      "unittest": "Unit & API Testing",
+      "vv": "Verification & Validation",
+      "agile": "Agile/Scrum",
+      "review": "Code Review",
+      "oop": "OOP",
+      "mvc": "MVC",
+      "rag": "Retrieval-Augmented Generation (RAG)",
+      "embeddings": "Embeddings",
+      "semantic": "Semantic Search",
+      "ocr": "OCR",
+      "ml": "Machine Learning"
+    },
+    "notes": {
+      "aws": "VPC, EC2, ALB, NAT Gateway, S3, RDS/Aurora"
+    }
+  },
+  "certifications": {
+    "headingMain": "Certifications",
+    "headingAccent": "Learning milestones",
+    "items": [
+      {
+        "title": "Requirements Gathering for Secure Software Development",
+        "issuer": "University of Colorado",
+        "year": "2024",
+        "status": ""
+      },
+      {
+        "title": "Requirements Specifications: Goals and Conflict Analysis",
+        "issuer": "University of Colorado",
+        "year": "2024",
+        "status": ""
+      },
+      {
+        "title": "CompTIA Security+",
+        "issuer": "CompTIA",
+        "year": "",
+        "note": "Studying the full curriculum",
+        "status": "In progress, not yet certified"
+      }
+    ]
+  },
+  "languages": {
+    "headingMain": "Languages",
+    "headingAccent": "How I communicate",
+    "items": [
+      {
+        "name": "Arabic",
+        "level": "Native",
+        "bar": 100
+      },
+      {
+        "name": "English",
+        "level": "Fluent – IELTS 7.5",
+        "bar": 85
+      },
+      {
+        "name": "German",
+        "level": "A2, studying toward B1",
+        "bar": 25
+      }
+    ]
+  },
+  "contact": {
+    "headingMain": "Contact",
+    "headingAccent": "Let's talk",
+    "availability": "I'm looking for junior software, application security and cloud roles. I'm based in Istanbul, Türkiye, and open to relocation to Germany, the UAE and Saudi Arabia, and to remote roles.",
+    "formHeading": "Ready to connect?",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "name": "Name",
+    "emailField": "Email",
+    "subject": "Subject",
+    "subjectOptions": {
+      "job": "Job opportunity",
+      "freelance": "Freelance",
+      "other": "Other"
+    },
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "honeypot": "Leave this field empty",
+    "errorName": "Enter your name.",
+    "errorEmail": "Enter a valid email address, like name@example.com.",
+    "errorMessage": "Enter a message of at least 10 characters.",
+    "errorSummary": "Check the highlighted fields.",
+    "success": "Thanks, your message was sent. I'll reply by email.",
+    "failure": "The message couldn't be sent. Try again, or email me directly."
+  },
+  "footer": {
+    "tagline": "Software Engineer · IT & Application Security",
+    "copyright": "© 2026 Ahmad Saeedy · Istanbul, Türkiye"
+  },
+  "notFound": {
+    "heading": "This page doesn't exist",
+    "text": "The link may be broken or the page may have moved.",
+    "back": "Back to the home page"
+  }
+}

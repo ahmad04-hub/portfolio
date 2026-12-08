@@ -1,0 +1,194 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, homePath, languages, type Lang } from '../i18n/utils';
+import { sections } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const home = homePath(lang);
+---
+<header class="nav-wrap">
+  <nav class="nav glass glass--blur" aria-label={t.a11y.mainNav} data-nav>
+    <a class="nav-brand" href={`${home}#home`} aria-label={t.a11y.home}>A<span>S</span></a>
+
+    <div class="nav-menu" id="nav-menu" data-menu>
+      <ul class="nav-links" data-nav-links>
+        <li class="nav-indicator" aria-hidden="true" data-nav-indicator></li>
+        {sections.map((id) => (
+          <li><a href={`${home}#${id}`} data-spy={id}>{t.nav[id]}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <ul class="lang-switch" aria-label={t.a11y.languageSwitch}>
+      {(Object.keys(languages) as Lang[]).map((l) => (
+        <li>
+          <a href={homePath(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined} data-lang-link>{languages[l]}</a>
+        </li>
+      ))}
+    </ul>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-menu-toggle hidden>
+      <span class="i-open"><Icon name="menu" /></span>
+      <span class="i-close"><Icon name="close" /></span>
+      <span class="visually-hidden" data-label-open>{t.a11y.menuOpen}</span>
+      <span class="visually-hidden" data-label-close hidden>{t.a11y.menuClose}</span>
+    </button>
+  </nav>
+</header>
+
+<style>
+  .nav-wrap {
+    position: fixed;
+    top: 14px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    padding-inline: 12px;
+    pointer-events: none;
+  }
+  /* Auto-hide (JS only, not under reduced motion). Keyboard focus always brings it back. */
+  .nav-wrap:global(.nav-auto) {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  }
+  .nav-wrap:global(.is-hidden) { opacity: 0; transform: translateY(-20px); }
+  .nav-wrap:global(.is-hidden) .nav { pointer-events: none; }
+  .nav-wrap:global(.is-hidden):focus-within { opacity: 1; transform: none; }
+  .nav-wrap:global(.is-hidden):focus-within .nav { pointer-events: auto; }
+  .nav {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgba(17, 17, 24, 0.6);
+    max-width: 100%;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-2);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.9375rem;
+    letter-spacing: 0.02em;
+    transition: border-color var(--t) ease, box-shadow var(--t) ease;
+  }
+  .nav-brand span { color: var(--blue); font-family: var(--font-display); font-weight: 600; }
+  .nav-brand:hover, .nav-brand:focus-visible { border-color: var(--blue); box-shadow: var(--glow-s); }
+
+  .nav-links {
+    position: relative;
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    gap: 2px;
+  }
+  .nav-links a {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color var(--t) ease, background-color var(--t) ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); background: var(--glass-2); }
+  .nav-links a[aria-current='true'] { color: var(--on-accent); background: transparent; font-weight: 600; }
+  .nav-indicator {
+    position: absolute;
+    z-index: 0;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--blue);
+    box-shadow: var(--glow-s);
+    opacity: 0;
+    transition: transform 0.4s var(--ease), width 0.4s var(--ease), opacity 0.3s ease;
+  }
+
+  .lang-switch {
+    display: flex;
+    list-style: none;
+    padding: 0 0 0 6px;
+    margin-left: 4px;
+    border-left: 1px solid var(--border);
+  }
+  .lang-switch a {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    color: var(--muted);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    transition: color var(--t) ease, background-color var(--t) ease;
+  }
+  .lang-switch a:hover, .lang-switch a:focus-visible { color: var(--text); background: var(--glass-2); }
+  .lang-switch a[aria-current='page'] { color: var(--blue); box-shadow: inset 0 0 0 1px rgba(var(--blue-rgb), 0.5); }
+
+  .menu-toggle {
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-2);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .menu-toggle :global(svg) { width: 20px; height: 20px; }
+  .i-close { display: none; }
+  .menu-toggle[aria-expanded='true'] .i-open { display: none; }
+  .menu-toggle[aria-expanded='true'] .i-close { display: block; }
+
+  @media (max-width: 1040px) {
+    .menu-toggle:not([hidden]) { display: grid; }
+    .lang-switch { margin-left: auto; }
+    .nav { width: min(100%, 420px); }
+    .menu-toggle:not([hidden]) ~ .nav-menu, .nav-menu { display: none; }
+    .nav[data-open] .nav-menu {
+      display: block;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      padding: 8px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(17, 17, 24, 0.94);
+      box-shadow: var(--shadow);
+    }
+    .nav[data-open] .nav-links { flex-direction: column; align-items: stretch; }
+    .nav[data-open] .nav-links a { font-size: 1rem; padding: 0 16px; }
+    .nav-indicator { display: none; }
+    .nav-links a[aria-current='true'] { color: var(--blue); background: var(--blue-dim); }
+    /* No JS: the toggle stays hidden, so show the links inside the pill */
+    .nav:has(.menu-toggle[hidden]) { flex-wrap: wrap; border-radius: var(--radius); justify-content: center; }
+    .nav:has(.menu-toggle[hidden]) .nav-menu { display: block; order: 3; width: 100%; }
+    .nav:has(.menu-toggle[hidden]) .nav-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>

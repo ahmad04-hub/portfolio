@@ -1,0 +1,88 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+import { lucide } from '../lib/icons';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = t.certifications;
+---
+<section class="section" id="certifications" aria-labelledby="cert-heading">
+  <div class="wrap">
+    <SectionHeading id="cert-heading" main={c.headingMain} accent={c.headingAccent} />
+    <ul class="certs" data-stagger>
+      {c.items.map((item) => (
+        <li class:list={['cert glass lift spot', { 'cert--progress': item.status }]}>
+          <div class="cert-head">
+            <span class="cert-icon" set:html={lucide(item.status ? 'Hourglass' : 'Award')} />
+            <span class="cert-issuer label-display">{item.issuer}</span>
+            {item.year && <span class="cert-head-year label-display" aria-hidden="true">{item.year}</span>}
+          </div>
+          <div class="cert-body">
+            <h3>{item.title}</h3>
+            <p class="cert-meta">{item.issuer}{item.year && <>, {item.year}</>}</p>
+            {'note' in item && item.note && <p class="cert-meta">{item.note}</p>}
+            {item.status && <p class="cert-status"><span class="cert-status-dot" aria-hidden="true"></span>{item.status}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .certs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .cert { display: flex; flex-direction: column; overflow: hidden; }
+  .cert-head {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 112px;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(var(--blue-rgb), 0.16), transparent 60%),
+      linear-gradient(rgba(var(--blue-rgb), 0.05) 1px, transparent 1px) 0 0 / 100% 18px;
+  }
+  .cert-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--blue-rgb), 0.45);
+    background: rgba(var(--blue-rgb), 0.08);
+    color: var(--blue);
+  }
+  .cert-icon :global(svg) { width: 20px; height: 20px; }
+  .cert-issuer { font-size: 0.8125rem; }
+  .cert-head-year {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .cert-body { display: flex; flex-direction: column; gap: 6px; padding: 20px; flex: 1; }
+  .cert-body h3 { font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
+  .cert-meta { font-size: 0.875rem; color: var(--muted); }
+  .cert--progress { border-style: dashed; border-color: var(--border-2); }
+  .cert--progress .cert-icon { border-color: var(--border-2); background: var(--glass-2); color: var(--muted); }
+  .cert--progress .cert-head { background: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 100% 18px; }
+  .cert-status {
+    align-self: flex-start;
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-2);
+    background: var(--glass-2);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .cert-status-dot { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--text); }
+  @media (max-width: 900px) { .certs { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } }
+</style>

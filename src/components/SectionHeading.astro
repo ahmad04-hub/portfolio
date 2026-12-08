@@ -1,0 +1,7 @@
+---
+interface Props { id: string; main: string; accent: string; }
+const { id, main, accent } = Astro.props;
+---
+<h2 class="sh" id={id} data-sh>
+  <span class="sh-main">{main}</span> <span class="visually-hidden">: </span><span class="sh-accent"><span class="sh-dash" aria-hidden="true">–&nbsp;</span>{accent}</span>
+</h2>

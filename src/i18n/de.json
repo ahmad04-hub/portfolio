@@ -1,0 +1,384 @@
+{
+  "meta": {
+    "title": "Ahmad Saeedy | Software Engineer · IT- & Anwendungssicherheit",
+    "description": "Ahmad Saeedy, Absolvent der Softwaretechnik in Istanbul. Ich entwickle sichere Webanwendungen und Cloud-Infrastruktur: React- und FastAPI-Anwendungen mit rollenbasiertem Zugriff sowie AWS-Netzwerke. Offen für einen Umzug und Remote-Stellen.",
+    "ogImageAlt": "Ahmad Saeedy, Software Engineer · IT- & Anwendungssicherheit",
+    "notFoundTitle": "Seite nicht gefunden | Ahmad Saeedy",
+    "notFoundDescription": "Diese Seite existiert nicht."
+  },
+  "a11y": {
+    "skip": "Zum Inhalt springen",
+    "mainNav": "Hauptnavigation",
+    "footerNav": "Fußzeile",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen",
+    "languageSwitch": "Sprache wählen",
+    "newTab": "(öffnet in einem neuen Tab)",
+    "home": "Ahmad Saeedy, Startseite",
+    "backToTop": "Nach oben",
+    "scrollProgress": "Lesefortschritt",
+    "pauseMotion": "Animationen pausieren",
+    "playMotion": "Animationen abspielen"
+  },
+  "nav": {
+    "home": "Start",
+    "about": "Über mich",
+    "experience": "Erfahrung",
+    "projects": "Projekte",
+    "skills": "Skills",
+    "certifications": "Zertifikate",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "greeting": "Hallo",
+    "introLine": "— ich bin Software Engineer mit Fokus auf",
+    "roles": [
+      "SICHERE SOFTWARE",
+      "ANWENDUNGS­SICHERHEIT",
+      "CLOUD-INFRASTRUKTUR"
+    ],
+    "rolesLabel": "Sichere Software, Anwendungssicherheit und Cloud-Infrastruktur",
+    "heading": "Ahmad Saeedy | Absolvent der Softwaretechnik",
+    "ctaProjects": "Projekte ansehen",
+    "ctaConnect": "Kontakt aufnehmen",
+    "available": "Verfügbar",
+    "photoAlt": "Ahmad Saeedy",
+    "bubbles": {
+      "security": "Sicherheit",
+      "cloud": "Cloud",
+      "software": "Software",
+      "data": "Daten"
+    },
+    "tickerLabel": "Schwerpunkte",
+    "ticker": [
+      "Software Engineer",
+      "Anwendungssicherheit",
+      "Cloud & AWS",
+      "React & TypeScript",
+      "Python & FastAPI",
+      "Secure SDLC"
+    ]
+  },
+  "about": {
+    "headingMain": "Über mich",
+    "headingAccent": "Hinter dem Code",
+    "p1": "Im Juli 2026 habe ich mein Studium der Softwaretechnik an der Bahçeşehir-Universität abgeschlossen. Mein Schwerpunkt sind Anwendungssicherheit und sichere Softwareentwicklung: Authentifizierung, Autorisierung und Netzwerkgrenzen von Anfang an richtig zu planen, nicht erst im Nachhinein.",
+    "p2": "In meinem Abschlussprojekt habe ich das React/TypeScript-Frontend einer selbst gehosteten RAG-Plattform entwickelt, die Fragen anhand der eigenen Dokumente einer Organisation beantwortet, mit rollenbasiertem Zugriff und ohne dass Daten ihre Server verlassen. Davor habe ich ein Remote-Praktikum bei einem deutschen Softwareunternehmen gemacht und an Python-Backend-Diensten, REST-APIs und automatisierten Tests gearbeitet. Ich bereite mich auf CompTIA Security+ vor und plane einen Master in Cybersicherheit in Deutschland.",
+    "educationHeading": "Ausbildung",
+    "degree": "B.Sc. Software Engineering, Bahçeşehir-Universität, Istanbul",
+    "graduated": "Abschluss Juli 2026 · GPA 3,04/4,00",
+    "honours": "Honour Roll (Ehrenliste) Herbst- und Frühjahrssemester 2024–25; High Honour Roll Herbstsemester 2025–26",
+    "courseworkLabel": "Relevante Kurse",
+    "coursework": [
+      "Softwaresicherheit",
+      "Netzwerksystemtechnik",
+      "Cloud Computing",
+      "Softwareverifikation & -validierung",
+      "Softwareprojektmanagement",
+      "Datenstrukturen"
+    ],
+    "statsLabel": "Auf einen Blick",
+    "stats": [
+      {
+        "value": 6,
+        "label": "Projekte",
+        "note": ""
+      },
+      {
+        "value": 1,
+        "label": "Praktikum",
+        "note": "Deutschland, remote"
+      },
+      {
+        "value": 3,
+        "label": "Sprachen",
+        "note": ""
+      },
+      {
+        "value": 2,
+        "label": "AWS-Architekturen",
+        "note": ""
+      }
+    ],
+    "github": "Mein GitHub ansehen"
+  },
+  "experience": {
+    "headingMain": "Erfahrung",
+    "headingAccent": "Mein Weg",
+    "internship": {
+      "role": "Praktikant Software Engineering",
+      "company": "Go DI GI Solutions",
+      "location": "Mönchengladbach, Deutschland (remote)",
+      "dates": "Feb. 2026 – März 2026",
+      "bullets": [
+        "Eine Filterfunktion für Datensätze in einem internen Web-Tool entwickelt, im Python-Backend und im JavaScript-Frontend.",
+        "Die Fehlerbehandlung in einem Python-Skript zur Datenverarbeitung verbessert: fehlerhafte Eingaben abgefangen, klare Fehlermeldungen ergänzt und problematische Eingaben protokolliert.",
+        "Ein langsames Python-Skript zur Datenverarbeitung analysiert und optimiert, indem ineffiziente Schleifen und Datenstrukturen ersetzt wurden.",
+        "Ein Python-Modul per REST-API an ein JavaScript-Frontend angebunden (mit Postman getestet) und Unit-Tests mit pytest geschrieben, in einem agilen Team mit Code-Reviews."
+      ]
+    },
+    "workshop": {
+      "role": "Öffentlicher Online-Workshop",
+      "label": "IDMS-Architektur",
+      "dates": "Juni 2026",
+      "text": "Einen öffentlichen Online-Workshop zur IDMS-Architektur mitgestaltet und dabei die Frontend-Schicht vorgestellt."
+    }
+  },
+  "architecture": {
+    "headingMain": "Architektur im Fokus",
+    "headingAccent": "So wie deployt",
+    "title": "Hochverfügbares WordPress auf AWS",
+    "lead": "Eines meiner Projekte, so dargestellt, wie es deployt wurde.",
+    "repo": "Repository ansehen",
+    "figureLabel": "Architekturdiagramm eines hochverfügbaren WordPress-Deployments auf AWS",
+    "internet": "Internet",
+    "internetNote": "HTTP von Nutzern · SSH nur von meiner IP",
+    "vpc": "Eigene VPC",
+    "alb": "Application Load Balancer",
+    "albNote": "Health Checks über beide Zonen · der einzige öffentliche Zugang",
+    "azA": "Availability Zone A",
+    "azB": "Availability Zone B",
+    "publicSubnet": "Öffentliches Subnetz",
+    "privateSubnet": "Privates Subnetz",
+    "nat": "NAT-Gateway",
+    "bastion": "Bastion-Host",
+    "bastionNote": "IP-beschränkt",
+    "web1": "Webserver 1",
+    "web2": "Webserver 2",
+    "webNote": "EC2 · Nginx + PHP-FPM",
+    "db": "Aurora MySQL (RDS)",
+    "dbNote": "Privat, nur über die Security Group der Web-Ebene erreichbar",
+    "legendPublic": "Öffentliche Subnetze",
+    "legendPrivate": "Private Subnetze",
+    "legendEntry": "Einziger öffentlicher Zugang"
+  },
+  "projects": {
+    "headingMain": "Projekte",
+    "headingAccent": "Was ich gebaut habe",
+    "filterLabel": "Projekte nach Kategorie filtern",
+    "filters": {
+      "all": "Alle",
+      "security": "Sicherheit",
+      "cloud": "Cloud",
+      "web": "Web",
+      "data": "Daten & KI"
+    },
+    "code": "GitHub",
+    "live": "Live ansehen",
+    "techLabel": "Technik",
+    "empty": "Keine Projekte in dieser Kategorie.",
+    "privateTitle": "PRIVATES REPOSITORY",
+    "privateText": "Team-Abschlussprojekt · Code nicht öffentlich",
+    "privateUrl": "privates Repository",
+    "items": {
+      "idms": {
+        "title": "IDMS: Intelligent Document Management & Retrieval System",
+        "year": "2026",
+        "context": "Abschlussprojekt · 6er-Team · Ich habe das Frontend entwickelt",
+        "desc": "Eine selbst gehostete RAG-Plattform, die Fragen anhand der Dokumente einer Organisation mit Quellenangabe der Seite beantwortet, wobei alle Daten auf den eigenen Servern bleiben.",
+        "bullets": [
+          "Das React/TypeScript-Frontend entwickelt: Dokumentenverwaltung, semantische Suche und Fragen & Antworten mit Streaming",
+          "Geschützte Routen und rollen- und berechtigungsabhängige Oberflächen auf Basis der Auth-Architektur des Systems"
+        ],
+        "previewAlt": "Privates Repository: Team-Abschlussprojekt, Code nicht öffentlich"
+      },
+      "wordpress": {
+        "title": "Hochverfügbares WordPress auf AWS",
+        "year": "2026",
+        "context": "Einzelprojekt",
+        "desc": "WordPress auf zwei privaten Webservern in zwei Availability Zones hinter einem Load Balancer, mit Aurora MySQL als Datenbank.",
+        "bullets": [
+          "Eigene VPC mit öffentlichen und privaten Subnetzen und einem NAT-Gateway pro Zone",
+          "Gestaffelte Security Groups und ein IP-beschränkter Bastion-Host"
+        ],
+        "previewAlt": "Vereinfachtes Diagramm: Load Balancer, zwei private Webserver, Aurora MySQL"
+      },
+      "staticsite": {
+        "title": "Statische Website auf AWS mit CI/CD",
+        "year": "2025",
+        "context": "Einzelprojekt",
+        "desc": "Eine statische Website, die automatisch nach S3 deployt und von einer privaten EC2-Instanz ausgeliefert wird, die nur über einen Load Balancer erreichbar ist.",
+        "bullets": [
+          "GitHub-Actions-Pipeline mit verschlüsselten Secrets",
+          "Verkettete Security Groups, sodass die Instanz nie direkt erreichbar ist"
+        ],
+        "previewAlt": "Vereinfachtes Diagramm: GitHub Actions zu S3, Load Balancer zu privater EC2-Instanz"
+      },
+      "perfume": {
+        "title": "Perfume Palace",
+        "year": "Webprojekt",
+        "context": "Allein entwickelt",
+        "desc": "Ein 16-seitiges E-Commerce-Frontend für Parfüm mit Produktkatalog, größenabhängigen Preisen und Warenkorb.",
+        "bullets": [
+          "Responsives Bootstrap-5-Layout mit Karussells und Produktrastern",
+          "Bei jedem Push per GitHub Actions auf GitHub Pages deployt"
+        ],
+        "previewAlt": "Screenshot der Startseite von Perfume Palace"
+      },
+      "carrental": {
+        "title": "Verwaltungssystem für Autovermietung",
+        "year": "Kursprojekt",
+        "context": "3er-Team",
+        "desc": "Eine MVC-Desktopanwendung für den Betrieb einer Autovermietung.",
+        "bullets": [
+          "Admin-Anmeldung, Fahrzeug- und Kundenverwaltung, Buchungs- und Zahlungsverfolgung",
+          "CSV-Export und Dashboard-Auswertungen"
+        ],
+        "previewAlt": "Grafik: Model-, View- und Controller-Schicht mit JavaFX und MySQL"
+      },
+      "breastcancer": {
+        "title": "Vorhersage von Brustkrebsdiagnosen",
+        "year": "Kursprojekt",
+        "context": "2er-Team",
+        "desc": "Klassifikatoren, die anhand des Wisconsin-Diagnostik-Datensatzes vorhersagen, ob ein Tumor bösartig oder gutartig ist.",
+        "bullets": [
+          "Logistische Regression und KNN, beide mit 96,49 % Genauigkeit",
+          "F1-Score der logistischen Regression: 94,92 %"
+        ],
+        "previewAlt": "Grafik: Genauigkeit von logistischer Regression und KNN, beide 96,49 %"
+      }
+    }
+  },
+  "skills": {
+    "headingMain": "Skills",
+    "headingAccent": "Mein Werkzeugkasten",
+    "filterLabel": "Skills nach Kategorie filtern",
+    "tabs": {
+      "all": "Alle",
+      "security": "Sicherheit",
+      "programming": "Programmierung",
+      "web": "Web & Backend",
+      "cloud": "Cloud & DevOps",
+      "testing": "Testen",
+      "ai": "KI & Daten"
+    },
+    "items": {
+      "appsec": "Anwendungssicherheit",
+      "sdlc": "Secure SDLC",
+      "authn": "Authentifizierung & Autorisierung",
+      "rbac": "RBAC",
+      "netseg": "Netzwerksegmentierung",
+      "secrets": "Secrets-Management",
+      "wireshark": "Wireshark",
+      "python": "Python",
+      "typescript": "TypeScript",
+      "javascript": "JavaScript",
+      "java": "Java",
+      "sql": "SQL",
+      "r": "R",
+      "react": "React",
+      "fastapi": "FastAPI",
+      "rest": "REST-APIs",
+      "sqlalchemy": "SQLAlchemy",
+      "tanstack": "TanStack Query",
+      "tailwind": "Tailwind CSS",
+      "javafx": "JavaFX",
+      "postgres": "PostgreSQL",
+      "mysql": "MySQL",
+      "aws": "AWS",
+      "nginx": "Nginx",
+      "docker": "Docker",
+      "git": "Git",
+      "gha": "GitHub Actions",
+      "cicd": "CI/CD",
+      "pytest": "pytest",
+      "postman": "Postman",
+      "unittest": "Unit- & API-Tests",
+      "vv": "Verifikation & Validierung",
+      "agile": "Agile/Scrum",
+      "review": "Code-Reviews",
+      "oop": "OOP",
+      "mvc": "MVC",
+      "rag": "Retrieval-Augmented Generation (RAG)",
+      "embeddings": "Embeddings",
+      "semantic": "Semantische Suche",
+      "ocr": "OCR",
+      "ml": "Maschinelles Lernen"
+    },
+    "notes": {
+      "aws": "VPC, EC2, ALB, NAT Gateway, S3, RDS/Aurora"
+    }
+  },
+  "certifications": {
+    "headingMain": "Zertifikate",
+    "headingAccent": "Lernmeilensteine",
+    "items": [
+      {
+        "title": "Requirements Gathering for Secure Software Development",
+        "issuer": "University of Colorado",
+        "year": "2024",
+        "status": ""
+      },
+      {
+        "title": "Requirements Specifications: Goals and Conflict Analysis",
+        "issuer": "University of Colorado",
+        "year": "2024",
+        "status": ""
+      },
+      {
+        "title": "CompTIA Security+",
+        "issuer": "CompTIA",
+        "year": "",
+        "note": "Ich arbeite den gesamten Lehrplan durch",
+        "status": "In Vorbereitung, noch nicht zertifiziert"
+      }
+    ]
+  },
+  "languages": {
+    "headingMain": "Sprachen",
+    "headingAccent": "Wie ich kommuniziere",
+    "items": [
+      {
+        "name": "Arabisch",
+        "level": "Muttersprache",
+        "bar": 100
+      },
+      {
+        "name": "Englisch",
+        "level": "Fließend – IELTS 7.5",
+        "bar": 85
+      },
+      {
+        "name": "Deutsch",
+        "level": "A2, ich lerne auf B1 hin",
+        "bar": 25
+      }
+    ]
+  },
+  "contact": {
+    "headingMain": "Kontakt",
+    "headingAccent": "Sprechen wir",
+    "availability": "Ich suche Junior-Stellen in Softwareentwicklung, Anwendungssicherheit und Cloud. Ich lebe in Istanbul, Türkei, und bin offen für einen Umzug nach Deutschland, in die VAE und nach Saudi-Arabien sowie für Remote-Stellen.",
+    "formHeading": "Bereit für ein Gespräch?",
+    "email": "E-Mail",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "name": "Name",
+    "emailField": "E-Mail",
+    "subject": "Betreff",
+    "subjectOptions": {
+      "job": "Stellenangebot",
+      "freelance": "Freelance",
+      "other": "Sonstiges"
+    },
+    "message": "Nachricht",
+    "send": "Nachricht senden",
+    "sending": "Wird gesendet …",
+    "honeypot": "Dieses Feld leer lassen",
+    "errorName": "Bitte geben Sie Ihren Namen ein.",
+    "errorEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@example.com.",
+    "errorMessage": "Bitte geben Sie eine Nachricht mit mindestens 10 Zeichen ein.",
+    "errorSummary": "Bitte prüfen Sie die markierten Felder.",
+    "success": "Vielen Dank, Ihre Nachricht wurde gesendet. Ich antworte per E-Mail.",
+    "failure": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt eine E-Mail."
+  },
+  "footer": {
+    "tagline": "Software Engineer · IT- & Anwendungssicherheit",
+    "copyright": "© 2026 Ahmad Saeedy · Istanbul, Türkei"
+  },
+  "notFound": {
+    "heading": "Diese Seite existiert nicht",
+    "text": "Der Link ist möglicherweise fehlerhaft oder die Seite wurde verschoben.",
+    "back": "Zur Startseite"
+  }
+}

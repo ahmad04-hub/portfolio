@@ -1,0 +1,198 @@
+---
+import type { Project } from '../data/projects';
+import { lucide } from '../lib/icons';
+interface Props { project: Project; alt: string; privateTitle: string; privateText: string; privateUrl: string; }
+const { project, alt, privateTitle, privateText, privateUrl } = Astro.props;
+const url = project.preview === 'private' ? privateUrl : project.url;
+---
+<div class="mock">
+  <div class="mock-bar" aria-hidden="true">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="url">{project.preview === 'private' && <span class="url-lock" set:html={lucide('Lock')} />}{url}</span>
+  </div>
+  <div class={`mock-view mock-view--${project.preview}`}>
+    {project.preview === 'screenshot' && (
+      <img
+        src="/images/perfume-palace-800.webp"
+        srcset="/images/perfume-palace-480.webp 480w, /images/perfume-palace-800.webp 800w"
+        sizes="(max-width: 860px) 92vw, 540px"
+        width="800"
+        height="1145"
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+      />
+    )}
+
+    {project.preview === 'private' && (
+      <div class="private" role="img" aria-label={alt}>
+        <span class="private-icon" set:html={lucide('ShieldHalf')} />
+        <span class="private-title">{privateTitle}</span>
+        <span class="private-text">{privateText}</span>
+      </div>
+    )}
+
+    {project.preview === 'aws-ha' && (
+      <svg viewBox="0 0 320 180" role="img" aria-label={alt}>
+        <rect class="z" x="16" y="12" width="288" height="156" rx="12" />
+        <rect class="e" x="110" y="24" width="100" height="28" rx="7" />
+        <text class="t" x="160" y="42.5">ALB</text>
+        <path class="w" d="M140 52 V70 H88 V82 M180 52 V70 H232 V82" />
+        <rect class="s" x="34" y="82" width="108" height="40" rx="8" />
+        <rect class="s" x="178" y="82" width="108" height="40" rx="8" />
+        <rect class="n" x="50" y="90" width="76" height="24" rx="6" />
+        <rect class="n" x="194" y="90" width="76" height="24" rx="6" />
+        <text class="t" x="88" y="106">EC2</text>
+        <text class="t" x="232" y="106">EC2</text>
+        <path class="w" d="M88 122 V136 H120 M232 122 V136 H200" />
+        <rect class="n" x="120" y="128" width="80" height="26" rx="6" />
+        <text class="t" x="160" y="145">Aurora</text>
+      </svg>
+    )}
+
+    {project.preview === 'aws-static' && (
+      <svg viewBox="0 0 320 180" role="img" aria-label={alt}>
+        <rect class="n" x="20" y="30" width="96" height="30" rx="7" />
+        <text class="t" x="68" y="49.5">Actions</text>
+        <path class="w" d="M116 45 H156" />
+        <rect class="n" x="156" y="30" width="60" height="30" rx="7" />
+        <text class="t" x="186" y="49.5">S3</text>
+        <path class="w" d="M216 45 H246 V108" />
+        <rect class="z" x="20" y="92" width="284" height="72" rx="12" />
+        <rect class="e" x="40" y="114" width="80" height="28" rx="7" />
+        <text class="t" x="80" y="132.5">ALB</text>
+        <path class="w" d="M120 128 H194" />
+        <rect class="s" x="176" y="104" width="112" height="48" rx="8" />
+        <rect class="n" x="194" y="114" width="76" height="28" rx="6" />
+        <text class="t" x="232" y="132.5">EC2</text>
+      </svg>
+    )}
+
+    {project.preview === 'mvc' && (
+      <svg viewBox="0 0 320 180" role="img" aria-label={alt}>
+        <rect class="n" x="24" y="30" width="80" height="44" rx="8" />
+        <text class="t" x="64" y="56">View</text>
+        <rect class="e" x="120" y="30" width="80" height="44" rx="8" />
+        <text class="t" x="160" y="56">Controller</text>
+        <rect class="n" x="216" y="30" width="80" height="44" rx="8" />
+        <text class="t" x="256" y="56">Model</text>
+        <path class="w" d="M104 52 H120 M200 52 H216" />
+        <path class="w" d="M64 74 V104 M256 74 V104" />
+        <rect class="s" x="24" y="104" width="80" height="40" rx="8" />
+        <text class="t t--m" x="64" y="128">JavaFX</text>
+        <rect class="s" x="216" y="104" width="80" height="40" rx="8" />
+        <text class="t t--m" x="256" y="128">MySQL</text>
+        <text class="t t--m" x="160" y="128">JDBC</text>
+        <path class="w" d="M184 124 H216" />
+      </svg>
+    )}
+
+    {project.preview === 'metrics' && (
+      <svg viewBox="0 0 320 180" role="img" aria-label={alt}>
+        <text class="t t--l" x="28" y="44">Logistic Regression</text>
+        <rect class="track" x="28" y="54" width="264" height="10" rx="5" />
+        <rect class="bar" x="28" y="54" width="254.7" height="10" rx="5" />
+        <text class="t t--r" x="292" y="44">96.49%</text>
+        <text class="t t--l" x="28" y="98">KNN</text>
+        <rect class="track" x="28" y="108" width="264" height="10" rx="5" />
+        <rect class="bar" x="28" y="108" width="254.7" height="10" rx="5" />
+        <text class="t t--r" x="292" y="98">96.49%</text>
+        <text class="t t--l t--m" x="28" y="150">Wisconsin diagnostic dataset · R</text>
+      </svg>
+    )}
+  </div>
+</div>
+
+<style>
+  .mock {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0e0e14;
+  }
+  .mock-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid var(--border);
+  }
+  .dots { display: flex; gap: 6px; flex: none; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+  .url {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .url-lock { display: inline-flex; }
+  .url-lock :global(svg) { width: 11px; height: 11px; }
+  .mock-view { aspect-ratio: 16 / 9; overflow: hidden; position: relative; }
+  .mock-view svg { width: 100%; height: 100%; }
+
+  .mock-view--screenshot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
+    transition: transform 0.6s var(--ease), object-position 1.6s var(--ease);
+  }
+  :global(.project:hover) .mock-view--screenshot img,
+  :global(.project:focus-within) .mock-view--screenshot img {
+    transform: scale(1.03);
+    object-position: 50% 32%;
+  }
+
+  .private {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    background-color: #0c0c11;
+    background-image:
+      linear-gradient(rgba(var(--blue-rgb), 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(var(--blue-rgb), 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+    text-align: center;
+  }
+  .private-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--blue-rgb), 0.45);
+    background: rgba(var(--blue-rgb), 0.08);
+    color: var(--blue);
+    box-shadow: var(--glow-s);
+  }
+  .private-icon :global(svg) { width: 24px; height: 24px; }
+  .private-title { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.12em; color: var(--blue); font-size: 0.9375rem; }
+  .private-text { color: var(--muted); font-size: 0.8125rem; }
+
+  .z { fill: none; stroke: var(--border-2); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .s { fill: rgba(var(--blue-rgb), 0.07); stroke: var(--border); }
+  .n { fill: #14141c; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.2; }
+  .e { fill: rgba(var(--blue-rgb), 0.16); stroke: var(--blue); stroke-width: 1.2; }
+  .w { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-dasharray: 4 4; opacity: 0.8; }
+  .t { fill: #fff; font: 600 11.5px var(--font-body); text-anchor: middle; }
+  .t--m { fill: var(--muted); font-weight: 500; font-size: 10.5px; }
+  .t--l { text-anchor: start; }
+  .t--r { text-anchor: end; fill: var(--blue); font-family: var(--font-display); font-size: 13px; }
+  .track { fill: rgba(255, 255, 255, 0.07); }
+  .bar { fill: var(--blue); }
+</style>

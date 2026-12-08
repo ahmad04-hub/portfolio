@@ -1,0 +1,158 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Icon from './Icon.astro';
+import ExternalLink from './ExternalLink.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+import { person, FORMSPREE_ID } from '../data/site';
+import { lucide } from '../lib/icons';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = t.contact;
+---
+<section class="section" id="contact" aria-labelledby="contact-heading">
+  <div class="wrap">
+    <SectionHeading id="contact-heading" main={c.headingMain} accent={c.headingAccent} />
+    <p class="lead contact-lead">{c.availability}</p>
+
+    <div class="contact-card glass glass--blur spot" data-card>
+      <h3 class="form-title" data-c="h">{c.formHeading}</h3>
+      <form class="form" action={`https://formspree.io/f/${FORMSPREE_ID}`} method="POST" accept-charset="UTF-8" data-contact-form
+        data-msg-name={c.errorName} data-msg-email={c.errorEmail} data-msg-message={c.errorMessage}
+        data-msg-summary={c.errorSummary} data-msg-sending={c.sending} data-msg-success={c.success} data-msg-failure={c.failure}>
+        <div class="form-row" data-c="p">
+          <div class="field">
+            <label class="label-display" for="cf-name">{c.name}</label>
+            <div class="control">
+              <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="cf-name-error" />
+              <span class="field-icon" set:html={lucide('User')} />
+              <span class="underline" aria-hidden="true"></span>
+            </div>
+            <p class="field-error" id="cf-name-error" data-error-for="name"></p>
+          </div>
+          <div class="field">
+            <label class="label-display" for="cf-email">{c.emailField}</label>
+            <div class="control">
+              <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="cf-email-error" />
+              <span class="field-icon" set:html={lucide('Mail')} />
+              <span class="underline" aria-hidden="true"></span>
+            </div>
+            <p class="field-error" id="cf-email-error" data-error-for="email"></p>
+          </div>
+        </div>
+        <div class="field" data-c="p">
+          <label class="label-display" for="cf-subject">{c.subject}</label>
+          <div class="control">
+            <select id="cf-subject" name="subject" required>
+              <option value="Job opportunity">{c.subjectOptions.job}</option>
+              <option value="Freelance">{c.subjectOptions.freelance}</option>
+              <option value="Other">{c.subjectOptions.other}</option>
+            </select>
+            <span class="field-icon" set:html={lucide('ChevronDown')} />
+            <span class="underline" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="field" data-c="p">
+          <label class="label-display" for="cf-message">{c.message}</label>
+          <div class="control">
+            <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="5000" aria-describedby="cf-message-error"></textarea>
+            <span class="field-icon field-icon--top" set:html={lucide('MessageSquare')} />
+            <span class="underline" aria-hidden="true"></span>
+          </div>
+          <p class="field-error" id="cf-message-error" data-error-for="message"></p>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="cf-gotcha">{c.honeypot}</label>
+          <input id="cf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button class="btn btn--solid btn--block send" type="submit" data-c="b" data-send><span data-send-label>{c.send}</span><Fragment set:html={lucide('Send', 'icon icon-nudge')} /></button>
+        <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+      </form>
+
+      <ul class="direct" data-c="b">
+        <li><a class="btn" href={`mailto:${person.email}`}><Icon name="mail" />{c.email}</a></li>
+        <li><ExternalLink class="btn" href={person.linkedin} locale={lang}><Icon name="linkedin" />{c.linkedin}</ExternalLink></li>
+        <li><ExternalLink class="btn" href={person.github} locale={lang}><Icon name="github" />{c.github}</ExternalLink></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-lead { margin-top: -24px; margin-bottom: 40px; }
+  .contact-card { max-width: 760px; margin-inline: auto; padding: clamp(24px, 5vw, 48px); }
+  .form-title { text-align: center; font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); font-weight: 800; margin-bottom: 28px; }
+  .form { display: grid; gap: 26px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .field { display: grid; gap: 4px; }
+  .field label { font-size: 0.875rem; transition: color var(--t) ease; }
+  .control { position: relative; }
+  .control input, .control select, .control textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 36px 10px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 1rem;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .control select option { background: #111118; color: #fff; }
+  .control textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
+  .control input:focus, .control select:focus, .control textarea:focus { outline: none; }
+  .control :is(input, select, textarea):focus-visible { outline: none; }
+  .field-icon {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    transition: color var(--t) ease;
+  }
+  .field-icon--top { top: 14px; transform: none; }
+  .field-icon :global(svg) { width: 18px; height: 18px; }
+  .underline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--blue);
+    box-shadow: 0 0 10px rgba(var(--blue-rgb), 0.6);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.4s var(--ease);
+  }
+  .control:focus-within .underline { transform: scaleX(1); }
+  .control:focus-within .field-icon { color: var(--blue); }
+  .field:focus-within label { color: #cfe1f3; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .field-error { font-size: 0.875rem; line-height: 1.4; color: #ffb3b3; }
+  .field-error:empty { display: none; }
+  .field.is-invalid label { color: #ffb3b3; }
+  .field.is-invalid .control :is(input, select, textarea) { border-bottom-color: #ff8f8f; }
+  .field.is-invalid .underline { background: #ff8f8f; box-shadow: 0 0 10px rgba(255, 143, 143, 0.5); }
+  .field.is-invalid .field-icon { color: #ffb3b3; }
+  .send[aria-disabled='true'] { opacity: 0.75; cursor: progress; }
+  .send.is-sending :global(.icon) { animation: send-pulse 1s ease-in-out infinite alternate; }
+  @keyframes send-pulse { to { transform: translateX(6px); opacity: 0.4; } }
+  @media (prefers-reduced-motion: reduce) { .send.is-sending :global(.icon) { animation: none; } }
+  .form-status { padding: 12px 16px; border-radius: var(--radius-s); border: 1px solid var(--border); font-size: 0.9375rem; line-height: 1.5; }
+  .form-status:empty { display: none; }
+  .form-status.is-error { color: #ffcccc; border-color: rgba(255, 143, 143, 0.45); background: rgba(255, 143, 143, 0.08); }
+  .form-status.is-success { color: var(--mint); border-color: rgba(152, 255, 152, 0.4); background: rgba(152, 255, 152, 0.07); }
+  .send { min-height: 54px; font-size: 1rem; margin-top: 6px; box-shadow: var(--glow-m); }
+
+  .direct { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .direct .btn { width: 100%; }
+  @media (max-width: 640px) {
+    .form-row { grid-template-columns: 1fr; }
+    .direct { grid-template-columns: 1fr; }
+  }
+</style>

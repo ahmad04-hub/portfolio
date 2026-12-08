@@ -1,0 +1,113 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/chakra-petch/latin-600.css';
+import '@fontsource/chakra-petch/latin-ext-600.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '../styles/global.css';
+// Preload the two fonts used above the fold so the first layout already uses them (no swap relayout).
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import chakraUrl from '@fontsource/chakra-petch/files/chakra-petch-latin-600-normal.woff2?url';
+import { useTranslations, htmlLang, homePath, ogLocale, languages, defaultLang, type Lang } from '../i18n/utils';
+import { person } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { lang, title, description, noindex = false } = Astro.props;
+const t = useTranslations(lang);
+const site = Astro.site ?? new URL('https://DOMAIN/');
+const canonical = new URL(homePath(lang), site).href;
+const ogImage = new URL('/og-image.jpg', site).href;
+// hreflang alternates: every language version plus x-default (English)
+const langs = Object.keys(languages) as Lang[];
+const alternates = [
+  ...langs.map((l) => ({ hreflang: htmlLang[l], href: new URL(homePath(l), site).href })),
+  { hreflang: 'x-default', href: new URL(homePath(defaultLang), site).href },
+];
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  jobTitle: t.footer.tagline,
+  url: canonical,
+  image: ogImage,
+  address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
+  sameAs: [person.github, person.linkedin],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bahçeşehir University' },
+};
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={chakraUrl} as="font" type="font/woff2" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0b0f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <noscript><link rel="stylesheet" href="/noscript.css" /></noscript>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={t.meta.ogImageAlt} />
+
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(personLd)} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.a11y.skip}</a>
+    <canvas class="starfield" aria-hidden="true" data-starfield></canvas>
+    <div class="progress" aria-hidden="true"><span data-progress></span></div>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  .starfield {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .progress {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    z-index: 120;
+    pointer-events: none;
+  }
+  .progress span {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    box-shadow: 0 0 10px rgba(var(--blue-rgb), 0.7);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+</style>

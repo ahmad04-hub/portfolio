@@ -1,0 +1,77 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+import { skills, skillCats } from '../data/skills';
+import { icon } from '../lib/icons';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const s = t.skills;
+const tabs = ['all', ...skillCats] as const;
+const notes = s.notes as Record<string, string>;
+const names = s.items as Record<string, string>;
+---
+<section class="section" id="skills" aria-labelledby="skills-heading">
+  <div class="wrap">
+    <SectionHeading id="skills-heading" main={s.headingMain} accent={s.headingAccent} />
+
+    <div class="tabs" role="group" aria-label={s.filterLabel} data-filter-group="skills" hidden>
+      {tabs.map((tab, i) => (
+        <button class="tab" type="button" data-filter={tab} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="skill-grid">{s.tabs[tab]}</button>
+      ))}
+    </div>
+
+    <ul class="tiles" id="skill-grid" data-filter-target="skills" data-stagger>
+      {skills.map((sk) => (
+        <li class="tile" data-cats={sk.cat}>
+          <span class="tile-icon" set:html={icon(sk.icon)} />
+          <span class="tile-name">{names[sk.id]}</span>
+          {notes[sk.id] && <span class="tile-note">{notes[sk.id]}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tiles {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 14px;
+  }
+  .tile {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 10px;
+    text-align: center;
+    border-radius: 18px;
+    border: 1px solid rgba(var(--blue-rgb), 0.18);
+    background: var(--glass);
+    box-shadow: var(--shadow);
+    transition: transform var(--t) var(--ease), border-color var(--t) ease, box-shadow var(--t) ease;
+  }
+  .tile[hidden] { display: none; }
+  .tile-icon { color: var(--blue); transition: transform var(--t) var(--ease), filter var(--t) ease; }
+  .tile-icon :global(svg) { width: 34px; height: 34px; }
+  .tile-name { font-size: 0.875rem; font-weight: 600; line-height: 1.3; hyphens: auto; }
+  .tile-note { font-size: 0.6875rem; color: var(--muted); line-height: 1.35; }
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover { transform: translateY(-4px); border-color: rgba(var(--blue-rgb), 0.55); box-shadow: var(--shadow), var(--glow-s); }
+    .tile:hover .tile-icon { transform: scale(1.12); filter: drop-shadow(0 0 8px rgba(var(--blue-rgb), 0.7)); }
+  }
+  @media (hover: none) { .tile:active { transform: scale(0.97); } }
+  @media (max-width: 480px) {
+    .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .tile { border-radius: 14px; padding: 12px 6px; aspect-ratio: auto; min-height: 108px; }
+    .tile-icon :global(svg) { width: 26px; height: 26px; }
+    .tile-name { font-size: 0.75rem; }
+    .tile-note { font-size: 0.625rem; }
+  }
+</style>

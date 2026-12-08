@@ -1,0 +1,21 @@
+# Original photo: never commit (contains metadata)
+photo-original.*
+
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Review screenshots (local only)
+screenshots/

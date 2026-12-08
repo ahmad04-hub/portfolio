@@ -1,0 +1,7 @@
+/* Loaded only when JavaScript is off (inside <noscript>), so it never shifts the layout for
+   everyone else. Without JS the mobile menu can't open, so all nav links are shown instead;
+   that taller nav joins the page flow here so it doesn't cover the hero. */
+@media (max-width: 1040px) {
+  .nav-wrap { position: relative !important; top: 0 !important; padding-top: 14px; }
+  .hero { padding-top: 32px !important; }
+}
