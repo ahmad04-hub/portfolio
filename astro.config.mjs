@@ -1,11 +1,19 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 const SITE = 'https://ahmadsaeedy.com/';
 
 export default defineConfig({
   site: SITE,
   output: 'static',
+  integrations: [
+    // sitemap-index.xml with hreflang alternates for /, /de/ and /tr/; the 404 page is left out.
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de', tr: 'tr' } },
+      filter: (page) => !/\/404\/?$/.test(new URL(page).pathname),
+    }),
+  ],
   trailingSlash: 'ignore',
   build: {
     // Never inline CSS: keeps style-src free of 'unsafe-inline'.

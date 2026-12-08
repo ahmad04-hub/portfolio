@@ -10,6 +10,7 @@
     "check:i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource/chakra-petch": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
