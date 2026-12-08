@@ -1,8 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Placeholder until the custom domain is set in Stage 8.
-const SITE = 'https://DOMAIN/';
+const SITE = 'https://ahmadsaeedy.com/';
 
 export default defineConfig({
   site: SITE,

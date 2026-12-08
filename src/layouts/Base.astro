@@ -19,7 +19,7 @@ interface Props {
 
 const { lang, title, description, noindex = false } = Astro.props;
 const t = useTranslations(lang);
-const site = Astro.site ?? new URL('https://DOMAIN/');
+const site = Astro.site ?? new URL('https://ahmadsaeedy.com/');
 const canonical = new URL(homePath(lang), site).href;
 const ogImage = new URL('/og-image.jpg', site).href;
 // hreflang alternates: every language version plus x-default (English)
